@@ -1,0 +1,77 @@
+/* Structure shared by every template. */
+.sheet { position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.5); flex: none; }
+.sheet * { box-sizing: border-box; }
+.paper-letter { width: 8.5in; height: 11in; padding: .4in; }
+.paper-a4 { width: 210mm; height: 297mm; padding: 10mm; }
+.sheet h1, .sheet h2, .sheet h3, .sheet p { margin: 0; }
+
+/* Editing affordances (never printed / exported). */
+.editable { cursor: text; border-radius: 2px; }
+.editable:hover { outline: 1px dashed rgba(220, 0, 40, .55); outline-offset: 1px; }
+.editing { outline: 2px solid #ff2a3d; outline-offset: 1px; background: rgba(255, 235, 59, .18); white-space: pre-wrap; }
+.placeholder { opacity: .35; font-style: italic; }
+.body { white-space: normal; }
+.body p + p { margin-top: .5em; }
+.body.is-empty {
+  min-height: .55in;
+  background: repeating-linear-gradient(to bottom, transparent 0 7px, rgba(0,0,0,.09) 7px 10px);
+}
+.size-lead .body.is-empty { min-height: 1.2in; }
+.size-minor .body.is-empty { min-height: .4in; }
+.body.is-empty .placeholder { display: inline-block; background: inherit; padding: 0 4px; font-family: "Share Tech Mono", monospace; font-size: 9px; }
+
+@media print {
+  .placeholder { visibility: hidden; }
+  .body.is-empty { background: none; }
+  .editable:hover, .editing { outline: none !important; background: none !important; }
+}
+.exporting .placeholder { visibility: hidden; }
+.exporting .body.is-empty { background: none; }
+.exporting .editable:hover { outline: none; }
+
+.story { position: relative; min-width: 0; }
+.story-tools, .image-tools { position: absolute; z-index: 20; display: none; gap: 2px; font-family: Jost, sans-serif; }
+.story-tools { top: -14px; right: 0; }
+.story:hover > .story-tools, .story-image:hover > .image-tools { display: flex; }
+.story-tools select, .story-tools button, .image-tools button, .briefs .add button {
+  font: 600 10px Jost, sans-serif; padding: 2px 5px; border-radius: 3px; background: #1c1c20; color: #eee; border: 1px solid #444;
+}
+.briefs .add { list-style: none; }
+.briefs .add button { opacity: .5; margin-top: 4px; }
+.briefs .add button:hover { opacity: 1; }
+
+.meta { display: flex; gap: .5em; flex-wrap: wrap; align-items: baseline; }
+.meta .dateline:not(.is-empty)::after { content: " —"; }
+
+/* Stories are flex columns; the image soaks up spare page space and shrinks as copy is added. */
+.story { display: flex; flex-direction: column; }
+.story:has(> .story-image) > .body.is-empty { min-height: .35in; }
+.story > * { flex: none; }
+.story > .kicker { align-self: flex-start; }
+.story > .body { flex: 1 0 auto; }
+.story:has(> .story-image) > .body { flex-grow: 0; }
+.story-image { position: relative; margin: .5em 0; flex: 1 1 0 !important; min-height: .9in; max-height: 2.4in; }
+.size-lead > .story-image { min-height: 1.35in; max-height: 3.8in; }
+.size-minor > .story-image { max-height: 1.4in; }
+.story-image canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.image-placeholder {
+  position: absolute; inset: 0; display: grid; place-items: center; font: 600 10px "Share Tech Mono", monospace; letter-spacing: .1em;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.06) 0 8px, rgba(0,0,0,.12) 8px 16px); color: rgba(0,0,0,.55);
+}
+.image-placeholder .err { color: #b00020; padding: 0 1em; text-align: center; }
+.image-tools { top: 4px; right: 4px; }
+.prompt-editor { position: absolute; z-index: 30; left: 0; right: 0; top: 100%; background: #1c1c20; padding: 6px; border-radius: 4px; display: flex; flex-direction: column; gap: 4px; }
+.prompt-editor textarea { font: 12px Jost; width: 100%; }
+@media print { .image-placeholder { visibility: hidden; } }
+.exporting .image-placeholder { visibility: hidden; }
+
+.blink { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+.sections { display: flex; flex-wrap: wrap; }
+.sections span { cursor: pointer; }
+.briefs { list-style: none; margin: 0; padding: 0; }
+.ticker { display: flex; flex-wrap: nowrap; gap: 0 .2em; overflow: hidden; white-space: nowrap; }
+.ticker > span { flex: none; }
+.ticker .sep { margin: 0 .45em; }
+

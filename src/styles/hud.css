@@ -1,0 +1,84 @@
+/* Concept: Neon HUD. The news as an AR overlay feed: chamfered panels, chromatic split, scanlines. */
+.tpl-hud {
+  --cyan: #05d9e8; --mag: #ff2a6d; --bg: #07080c; --panel: #0d1222; --dim: #5c6b8a; --cut: 12px;
+  background:
+    linear-gradient(rgba(5,217,232,.05) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, rgba(5,217,232,.05) 1px, transparent 1px) 0 0 / 24px 100%,
+    radial-gradient(ellipse at 50% 0, #131c38, var(--bg) 70%);
+  color: #d6e3ff; font: 500 9pt/1.35 Rajdhani, sans-serif; gap: 8px;
+}
+.tpl-hud::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 10; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); }
+.tpl-hud .mast-top { display: flex; gap: 16px; font: 400 7.5pt "Share Tech Mono"; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+.tpl-hud .live { color: var(--mag); }
+.tpl-hud .masthead-title {
+  font: 700 46pt/1 Rajdhani; text-transform: uppercase; letter-spacing: .04em;
+  background: linear-gradient(90deg, var(--mag), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tpl-hud .masthead-title.editing { color: var(--cyan); background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.tpl-hud .tagline { font: 400 8pt "Share Tech Mono"; color: var(--cyan); letter-spacing: .12em; text-transform: uppercase; }
+.tpl-hud .sections { gap: 4px; font: 700 8pt Rajdhani; letter-spacing: .14em; }
+.tpl-hud .sections span { padding: 2px 12px; background: rgba(5,217,232,.08); color: var(--dim); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.tpl-hud .sections .active { background: var(--mag); color: #fff; }
+.tpl-hud .grid { display: grid; grid-template-columns: 1fr 1.9in; gap: 12px; flex: 1 1 auto; }
+.tpl-hud .main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tpl-hud .main > .size-lead { flex: 2 1 auto; }
+.tpl-hud .majors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1 1 auto; grid-template-rows: 1fr; }
+.tpl-hud .minors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tpl-hud .minors > .story:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tpl-hud .story {
+  isolation: isolate; padding: 7px 13px 8px; background: rgba(5,217,232,.5);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.tpl-hud .story::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--panel);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.tpl-hud .size-lead { background: rgba(255,42,109,.75); }
+.tpl-hud .story-tools { top: 3px; right: 14px; }
+.tpl-hud .feed-no { display: flex; justify-content: space-between; padding-right: 6px; font: 400 7pt "Share Tech Mono"; color: var(--dim); letter-spacing: .14em; }
+.tpl-hud .feed-sec::before { content: "◆ "; color: var(--cyan); }
+.tpl-hud .size-lead .feed-sec::before { color: var(--mag); }
+.tpl-hud .kicker { font: 700 7.5pt Rajdhani; letter-spacing: .16em; text-transform: uppercase; color: var(--bg); background: var(--cyan); padding: 0 6px; margin: 2px 0; }
+.tpl-hud .size-lead .kicker { background: var(--mag); color: #fff; }
+.tpl-hud .headline { font: 700 15pt/1.05 Rajdhani; text-transform: uppercase; color: #fff; text-shadow: 1.5px 0 rgba(255,42,109,.8), -1.5px 0 rgba(5,217,232,.8); margin: 2px 0; }
+.tpl-hud .size-lead .headline { font-size: 30pt; line-height: .95; text-shadow: 2.5px 0 rgba(255,42,109,.85), -2.5px 0 rgba(5,217,232,.85); }
+.tpl-hud .size-minor .headline { font-size: 12.5pt; }
+.tpl-hud .subhead { color: #9fb3d9; font-weight: 600; margin-bottom: 3px; }
+.tpl-hud .meta { font: 400 7pt "Share Tech Mono"; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.tpl-hud .meta .dateline { color: var(--cyan); }
+.tpl-hud .body.is-empty { background: repeating-linear-gradient(to bottom, transparent 0 7px, rgba(5,217,232,.12) 7px 10px); }
+.tpl-hud .placeholder { color: var(--cyan); }
+.tpl-hud .story-image { outline: 1px solid rgba(5,217,232,.35); }
+/* Camera reticle: corner brackets and a label over the image. */
+.tpl-hud .story-image::after {
+  content: ""; position: absolute; inset: 5px; z-index: 1; pointer-events: none; --c: var(--cyan);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 14px 2px, linear-gradient(var(--c), var(--c)) top left / 2px 14px,
+    linear-gradient(var(--c), var(--c)) top right / 14px 2px, linear-gradient(var(--c), var(--c)) top right / 2px 14px,
+    linear-gradient(var(--c), var(--c)) bottom left / 14px 2px, linear-gradient(var(--c), var(--c)) bottom left / 2px 14px,
+    linear-gradient(var(--c), var(--c)) bottom right / 14px 2px, linear-gradient(var(--c), var(--c)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+.tpl-hud .story-image::before {
+  content: "CAM//01 ● REC"; position: absolute; top: 9px; left: 12px; z-index: 1; pointer-events: none;
+  font: 400 6.5pt "Share Tech Mono"; letter-spacing: .12em; color: var(--cyan); text-shadow: 0 0 3px #000;
+}
+.tpl-hud .majors .story-image::before { content: "CAM//02 ● REC"; }
+.tpl-hud .story-image:has(.image-placeholder)::before { content: none; }
+.tpl-hud .image-placeholder { background: repeating-linear-gradient(45deg, rgba(5,217,232,.06) 0 8px, rgba(5,217,232,.12) 8px 16px); color: var(--cyan); }
+.tpl-hud aside { display: flex; flex-direction: column; gap: 8px; border-left: 1px solid rgba(5,217,232,.3); padding-left: 10px; }
+.tpl-hud .panel-title { font: 700 9pt Rajdhani; letter-spacing: .2em; color: var(--cyan); border-bottom: 1px solid var(--cyan); }
+.tpl-hud .panel-title::before { content: "◢ "; color: var(--mag); }
+.tpl-hud aside .briefs { margin-bottom: auto; }
+.tpl-hud .briefs li { padding: 4px 0; border-bottom: 1px dashed rgba(5,217,232,.2); font-weight: 600; }
+.tpl-hud .blip { color: var(--mag); margin-right: 4px; }
+.tpl-hud .ad { border: 1px solid var(--mag); padding: 6px 8px; background: rgba(255,42,109,.08); }
+.tpl-hud .ad-brand { display: block; font: 700 13pt Rajdhani; text-transform: uppercase; color: var(--mag); letter-spacing: .06em; }
+.tpl-hud .ad-tagline { display: block; font-size: 8.5pt; color: #9fb3d9; }
+.tpl-hud .ticker { font: 400 8pt "Share Tech Mono"; color: var(--cyan); border-top: 1px solid var(--cyan); border-bottom: 1px solid var(--cyan); padding: 3px 0; text-transform: uppercase; }
+.tpl-hud .ticker .sep { color: var(--mag); }
+
+/* PDF viewers (e.g. macOS Preview) smear gradient-clipped text: print a solid masthead. */
+@media print {
+  .tpl-hud .masthead-title { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--mag); color: var(--mag); }
+}
