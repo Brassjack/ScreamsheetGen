@@ -1,6 +1,1 @@
-node_modules
-dist
-.env
-data/images/*
-!data/images/.gitkeep
 .DS_Store
