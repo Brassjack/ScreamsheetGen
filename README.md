@@ -5,6 +5,7 @@ Tools for running Cyberpunk RED games. Each tool lives in its own directory with
 | Tool | Description |
 |---|---|
 | [screamsheet](screamsheet/) | Turn a few headlines into a laid-out Night City screamsheet (AI-assisted copy and images, print/PNG export) |
+| [mapmaker](mapmaker/) | Describe a location and get 4 painted top-down battle maps for a 2 m grid to pick from, with plain-language edits and PNG download |
 
 ## Running
 

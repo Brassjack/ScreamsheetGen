@@ -1,7 +1,7 @@
 # Map Maker: Design
 
 Date: 2026-12-21
-Status: approved in brainstorming, revised after testing the model, not yet implemented
+Status: implemented 2026-12-21
 
 ## Purpose
 
@@ -79,13 +79,13 @@ mapmaker/
     openrouter.ts  OpenRouter client: chat with structured output, image generate/edit, model lists and parameters
     llm.ts         text-model tasks: questions and variations (zod-validated, retried once)
     prompt.ts      MapSpec → base prompt; base + twist; edit prompt (pure)
-    sizing.ts      nearest supported aspect ratio; crop box and whole-number px per square (pure)
     images.ts      save to data/images; crop and resize to the exact grid size with sharp
   src/
     App.tsx
     steps/Describe.tsx, Questions.tsx, Results.tsx, Edit.tsx
     api.ts         fetch wrappers
     state.ts       session state, autosaved to localStorage
+    sizing.ts      nearest supported aspect ratio; crop box and whole-number px per square (pure, shared with the server)
     types.ts       shared types and limits
 ```
 
@@ -113,9 +113,11 @@ interface Version { id: string; parentId: string | null; image: StoredImage; ins
 |---|---|---|
 | `GET /api/health` | | `{openrouter: boolean, textModel, imageModel}` |
 | `POST /api/questions` | `{spec (without answers), textModel?}` | `{questions: Question[]}` (empty if generation failed) |
-| `POST /api/generate` | `{spec, textModel?, imageModel?, quality?}` | `{results: ({caption, image: StoredImage} \| {caption, error})[]}`, 4 entries |
+| `POST /api/variations` | `{spec, textModel?}` | `{variations: Variation[]}`, 4 entries (plain takes if the text model fails) |
+| `POST /api/image` | `{spec, twist, imageModel?, quality?}` | `{image: StoredImage}`. The browser calls this once per variation, so images appear as they finish and a retry is the same call |
 | `POST /api/edit` | `{spec, imageId, instruction, imageModel?, quality?}` | `{image: StoredImage}` |
 | `GET /api/text-models`, `GET /api/image-models` | | `{default, models}` |
+| `GET /api/image-qualities?model=` | | `{default, qualities}` for the quality menu |
 | `GET /api/images/*` | | stored image files |
 
 `imageId` is the stored filename (a content hash plus extension). The server only accepts ids that match that pattern and exist in `data/images/`.
@@ -123,9 +125,9 @@ interface Version { id: string; parentId: string | null; image: StoredImage; ins
 ## Data flow
 
 - **Generate:**
-  - Run the variation call.
+  - The browser fetches the variations, then requests the 4 images in parallel.
   - Work out the aspect ratio: the target ratio is `squaresW / squaresH`, and the server picks the nearest ratio the chosen model supports, from OpenRouter's model parameter list (cached).
-  - Make 4 image calls in parallel, with `quality` sent only if the model supports it.
+  - Each image call sends `quality` only if the model supports it.
   - Process each result: centre-crop to the exact target ratio, set `px = floor(min(croppedW / squaresW, croppedH / squaresH))`, resize to `squaresW·px × squaresH·px` with sharp, then save.
   - One failed image doesn't fail the batch: its entry carries the error.
 - **Edit:**
