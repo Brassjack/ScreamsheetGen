@@ -1,0 +1,122 @@
+:root {
+  --bg: #0b0d13;
+  --panel: #131722;
+  --line: #262c3d;
+  --text: #dfe4f0;
+  --dim: #8a93a8;
+  --pink: #ff2a6d;
+  --cyan: #1ee3ff;
+  --amber: #f5b700;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 16px/1.45 "Rajdhani", system-ui, sans-serif;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.app { max-width: 1200px; margin: 0 auto; padding: 16px 20px 80px; }
+
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 8px;
+}
+h1 { margin: 0; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: var(--cyan); }
+h1 span { color: var(--dim); font-size: 15px; text-transform: none; font-family: "Share Tech Mono", monospace; }
+.settings { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-top: 16px; }
+.step h2 { margin: 0 0 12px; font-size: 20px; text-transform: uppercase; letter-spacing: .05em; }
+.num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 6px;
+  border: 1px solid var(--pink); color: var(--pink); border-radius: 50%; font-size: 15px;
+}
+
+.label { font: 12px "Share Tech Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.hint { color: var(--dim); font-size: 14px; margin: 6px 0; }
+.error { color: #ff7a9c; }
+.banner { margin: 12px 0 0; padding: 8px 12px; border: 1px solid #5a2033; background: #24101a; border-radius: 4px; }
+
+textarea, fieldset input, select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px;
+}
+textarea { width: 100%; resize: vertical; }
+textarea:focus, input:focus, select:focus { outline: 1px solid var(--cyan); }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.chip {
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+.chip:hover:not(:disabled) { border-color: var(--cyan); }
+.chip.on { border-color: var(--cyan); background: #0f2a33; color: var(--cyan); }
+.chip:disabled, .primary:disabled { opacity: .45; cursor: not-allowed; }
+.primary {
+  margin-top: 14px; background: var(--pink); color: #fff; border: 0; border-radius: 4px;
+  padding: 8px 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+}
+.primary:hover:not(:disabled) { filter: brightness(1.15); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile { margin: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--bg); }
+.tile.picked { border-color: var(--pink); }
+.imgbtn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.imgbtn img { display: block; width: 100%; height: auto; }
+.imgbtn:hover img { filter: brightness(1.1); }
+.placeholder {
+  display: grid; place-items: center; align-content: center; gap: 8px; aspect-ratio: 4 / 5;
+  color: var(--dim); text-align: center; padding: 16px;
+}
+.placeholder.error p { margin: 0; max-width: 90%; }
+figcaption { padding: 8px 10px; font-size: 15px; }
+.elapsed { font-family: "Share Tech Mono", monospace; color: var(--amber); }
+
+aside { display: flex; flex-direction: column; gap: 8px; }
+aside .chip, aside .primary { align-self: flex-start; }
+aside hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+.versions { display: flex; flex-wrap: wrap; gap: 6px; }
+.vthumb {
+  position: relative; width: 72px; padding: 0; border: 2px solid var(--line); border-radius: 4px;
+  background: none; cursor: pointer; overflow: hidden;
+}
+.vthumb.on { border-color: var(--pink); }
+.vthumb img { display: block; width: 100%; }
+.vthumb span {
+  position: absolute; left: 2px; bottom: 2px; background: #000a; padding: 0 4px; border-radius: 2px;
+  font: 11px "Share Tech Mono", monospace;
+}
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset input, fieldset select { width: 100%; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.details { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.fields label, .token label { display: flex; flex-direction: column; gap: 4px; }
+.block { display: block; margin-top: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fields .chips { margin-top: 6px; }
+.actions .primary { margin-top: 0; margin-left: 8px; }
+
+.stylebar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.stylebar img { width: 40px; height: 50px; object-fit: cover; border-radius: 4px; }
+.stylebar p { margin: 0 0 0 6px; line-height: 1.3; }
+
+.split { display: grid; grid-template-columns: minmax(0, 480px) minmax(240px, 1fr); gap: 20px; }
+.preview { display: block; width: 100%; border-radius: 4px; }
+
+.token { display: grid; grid-template-columns: 300px 100px minmax(240px, 1fr); gap: 24px; align-items: center; }
+.tokenbig { width: 300px; height: 300px; cursor: grab; touch-action: none; }
+.tokenbig:active { cursor: grabbing; }
+.onmap { display: flex; flex-direction: column; align-items: center; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--panel); cursor: pointer; }
+.swatch.on { outline: 2px solid var(--text); }
+input[type="color"] { width: 40px; height: 28px; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; }
+input[type="range"] { width: 100%; accent-color: var(--pink); }
+.link { border: 0; background: none; padding: 0; color: var(--cyan); text-decoration: underline; cursor: pointer; }
+@media (max-width: 760px) {
+  .split, .token { grid-template-columns: 1fr; }
+  .token { justify-items: center; }
+  .token aside { width: 100%; }
+}

@@ -15,6 +15,6 @@ The root `Makefile` picks up any top-level directory with a `package.json`, so i
 - an `npm run dev` script that starts everything it needs
 - a `vite.config.ts` with `port: <number>` on its own line (the Makefile reads the web URL from it)
 - a committed `package-lock.json` and `.env.example`
-- web and API ports no other tool uses (taken: screamsheet 5173/8787, mapmaker 5174/8788)
+- web and API ports no other tool uses (taken: screamsheet 5173/8787, mapmaker 5174/8788, tokenmaker 5175/8789)
 
 Also add it to the table in the root `README.md`.

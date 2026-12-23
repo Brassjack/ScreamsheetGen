@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Inked animation",
+  "imageModel": "openai/gpt-image-2.6-flare",
+  "quality": "low",
+  "approxCostPerImage": 0.045,
+  "sendReferences": true,
+  "references": ["netrunner.webp", "maelstrom.webp", "street-kid.webp"],
+  "art": [
+    "Fine European graphic novel ink linework over the sculpted, hand-painted forms of a stylised adult animated series.",
+    "Semi-realistic but clearly stylised: believable anatomy, slightly exaggerated expressive features, clean graphic shapes, visible brush texture inside the lines.",
+    "Gritty: grime, scuffs and wear drawn in ink, with delicate hatching at the shadow edges. Never glossy, never cute."
+  ],
+  "lighting": "Dark scene lit by two contrasting neon colours from signs or tube lights in the scene, one from each side, both clearly visible on the face, hair and clothes. The face stays well lit and easy to read, warmer and brighter than the background.",
+  "defaultNeon": "violet and green, with a warm pink accent",
+  "world": "Cyberpunk RED, Night City in 2045, the Time of the Red: a city rebuilding after war, with chunky, scavenged, repaired technology. Not sleek or chrome-polished.",
+  "background": "Background: soft and painted, simple, with much less detail and contrast than the figure.",
+  "exclude": "One person only. No words, letters, logos, watermark, signature, border or frame. No nudity.",
+  "ring": {
+    "width": 0.055,
+    "band": "#0d0f16",
+    "defaultColour": "#ff2a4d",
+    "colours": ["#ff2a4d", "#ff4fd8", "#a855ff", "#1ee3ff", "#5dff4f", "#f5b700"]
+  }
+}
